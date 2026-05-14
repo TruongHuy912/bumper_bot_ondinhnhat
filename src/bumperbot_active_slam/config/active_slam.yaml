@@ -1,0 +1,245 @@
+active_slam_node:
+  ros__parameters:
+    use_sim_time: true
+
+    map_topic: /map
+    global_frame: map
+    robot_base_frame: base_footprint
+    nav2_action_name: /navigate_to_pose
+    compute_path_action_name: /compute_path_to_pose
+    cmd_vel_topic: /cmd_vel_raw
+
+    control_period_sec: 0.5
+    goal_cooldown_sec: 0.3
+    nav_timeout_sec: 0.0
+
+    tf_lookup_timeout_sec: 0.05
+    use_last_pose_on_tf_failure: true
+    max_cached_pose_age_sec: 2.0
+
+    enable_compute_path_check: true
+    min_path_poses: 2
+    max_path_check_attempts_per_cycle: 6
+
+    enable_timing_debug: false
+    timing_log_period_sec: 5.0
+
+    min_frontier_cells: 10
+    max_clusters_to_score: 14
+    max_seed_cells_per_cluster: 10
+    max_total_candidates: 80
+
+    adaptive_goal_distance_enabled: true
+    max_goal_distance_m: 6.0
+    max_goal_distance_hard_m: 10.0
+    goal_distance_expand_step_m: 2.0
+    max_goal_distance_expansions: 4
+
+    cluster_distance_weight: 0.10
+    cluster_size_weight: 0.50
+    cluster_distance_sample_count: 20
+
+    unknown_value: -1
+    free_max_value: 25
+    occupied_min_value: 65
+
+    min_goal_distance_m: 1.00
+    nav_xy_goal_tolerance_m: 0.20
+    min_goal_distance_margin_m: 0.20
+    goal_backoff_m: 0.50
+    same_goal_tolerance_m: 0.70
+
+    goal_clearance_radius_m: 0.32
+    unknown_clearance_radius_m: 0.15
+
+    allow_unknown_path_cells: false
+    allow_uncertain_path_cells: false
+    soft_clearance_as_penalty_only: true
+    path_clearance_radius_m: 0.25
+    path_clearance_hard_m: 0.18
+    path_clearance_soft_m: 0.32
+    max_path_clearance_violation_ratio: 0.05
+    max_consecutive_clearance_violations: 3
+    path_unknown_clearance_radius_m: 0.0
+    path_check_stride: 5
+    max_unknown_cells_in_path: 3
+
+    visited_goal_radius_m: 0.40
+    visited_goal_duration_sec: 75.0
+    max_visited_goals: 50
+
+    blacklist_duration_sec: 20.0
+    blacklist_radius_m: 0.45
+    no_path_blacklist_duration_sec: 18.0
+    no_path_blacklist_radius_m: 0.45
+    path_safety_blacklist_duration_sec: 18.0
+    path_safety_blacklist_radius_m: 0.45
+    start_blocked_check_clearance_m: 0.12
+    count_no_path_as_start_blocked: true
+    clear_blacklist_after_costmap_recovery: true
+
+    start_blocked_recovery_cooldown_sec: 10.0
+    max_start_blocked_recovery_attempts: 3
+    start_blocked_use_nav2_backup: false
+    start_blocked_backup_action_name: /backup
+    start_blocked_backup_distance_m: 0.18
+    start_blocked_backup_speed_mps: 0.04
+    start_blocked_backup_time_allowance_sec: 0.0
+    start_blocked_cmd_vel_duration_sec: 1.5
+    start_blocked_cmd_vel_linear_x: -0.035
+    start_blocked_cmd_vel_angular_z: 0.0
+    start_blocked_give_up_pause_sec: 8.0
+    robot_nearest_free_search_radius_m: 0.50
+
+    lambda_distance: 0.025
+    entropy_weight: 1.0
+    frontier_size_weight: 0.12
+    frontier_size_norm_cells: 100.0
+    entropy_neighborhood_radius_cells: 1
+    information_gain_radius_m: 1.2
+    information_gain_min_cells: 6
+    information_gain_weight: 0.65
+    clearance_weight: 0.45
+    unknown_clearance_weight: 0.20
+    high_cost_penalty_weight: 1.2
+    near_robot_penalty_weight: 0.35
+    frontier_novelty_weight: 0.20
+
+    enable_region_commitment: true
+    region_merge_distance_m: 1.8
+    region_min_frontier_cells: 10
+    region_failure_threshold: 3
+    region_stuck_threshold: 2
+    region_stale_coverage_cycles: 5
+    region_min_coverage_gain_cells: 4
+    region_active_bonus: 0.75
+    region_switch_penalty: 0.35
+    region_gain_weight: 0.80
+    region_size_weight: 0.35
+    region_distance_weight: 0.12
+    region_failure_weight: 0.80
+    candidate_path_cost_weight: 0.55
+    candidate_failure_weight: 0.50
+    pose_graph_uncertainty_enabled: false
+
+    enable_exploration_relaxation: true
+    exploration_relaxation_after_cycles: 3
+    exploration_relaxation_duration_cycles: 5
+    relaxed_unknown_clearance_radius_m: 0.10
+    relaxed_goal_backoff_m: 0.40
+    relaxed_information_gain_min_cells: 4
+    relaxed_max_goal_distance_m: 8.0
+    relaxed_max_goal_distance_hard_m: 10.0
+    min_occupied_clearance_never_relax_m: 0.28
+
+    enable_stuck_watchdog: true
+    stuck_check_radius_m: 0.10
+    stuck_timeout_sec: 35.0
+
+    enable_recovery_spin: false
+    enable_too_close_recovery_spin: false
+    too_close_recovery_threshold: 999
+    too_close_recovery_cooldown_sec: 15.0
+    max_consecutive_too_close_spins: 1
+    recovery_spin_duration_sec: 1.5
+    recovery_spin_angular_vel: 0.15
+
+    enable_costmap_recovery: true
+    clear_global_costmap_service: /global_costmap/clear_entirely_global_costmap
+    clear_local_costmap_service: /local_costmap/clear_entirely_local_costmap
+    recovery_backup_duration_sec: 0.0
+    recovery_backup_linear_vel: -0.03
+    recovery_wait_after_clear_sec: 1.0
+    path_failure_threshold: 3
+    path_failure_window_sec: 30.0
+    path_failure_pause_sec: 0.0
+
+    enable_adaptive_speed: true
+    speed_limit_topic: /speed_limit
+    speed_limit_percentage: false
+    known_area_speed_mps: 0.18
+    mixed_area_speed_mps: 0.13
+    unknown_area_speed_mps: 0.09
+    near_obstacle_speed_mps: 0.06
+    unknown_slowdown_distance_m: 0.75
+    obstacle_slowdown_distance_m: 0.55
+    frontier_slowdown_distance_m: 0.85
+    speed_limit_publish_period_sec: 0.3
+    restore_full_speed_when_idle: true
+    max_speed_change_mps_per_sec: 0.12
+
+    enable_relay_goal_for_far_frontier: false
+    relay_goal_distance_m: 4.5
+    relay_goal_min_clearance_m: 0.25
+    relay_goal_max_search_ahead_m: 6.0
+
+    enable_corner_escape: true
+    corner_escape_trigger_cycles: 4
+    corner_escape_distance_m: 1.0
+    corner_escape_min_clearance_m: 0.25
+    corner_escape_max_candidates: 16
+    corner_escape_cooldown_sec: 12.0
+
+    enable_high_cost_escape: false
+    high_cost_escape_obstacle_dist_m: 0.30
+    high_cost_escape_unknown_dist_m: 0.30
+    high_cost_escape_stuck_time_sec: 8.0
+    high_cost_escape_min_progress_m: 0.08
+    high_cost_escape_goal_distance_m: 1.0
+    high_cost_escape_candidate_radii_m: [0.4, 0.6, 0.8, 1.0, 1.2]
+    high_cost_escape_min_clearance_m: 0.28
+    high_cost_escape_max_candidates: 24
+    high_cost_escape_cooldown_sec: 15.0
+
+    enable_local_unstuck_escape: false
+    local_unstuck_after_high_cost_escape_failed: true
+    local_unstuck_after_no_path_cycles: 2
+    local_unstuck_duration_sec: 1.8
+    local_unstuck_linear_vel: -0.045
+    local_unstuck_angular_vel: 0.25
+    local_unstuck_clear_costmap_after: true
+    local_unstuck_cooldown_sec: 8.0
+    local_unstuck_max_consecutive: 2
+
+    exploration_complete_no_frontier_cycles: 5
+    exploration_complete_min_frontier_cells: 10
+
+    enable_blacklist_saturation_recovery: true
+    blacklist_saturation_ratio: 0.55
+    blacklist_saturation_min_count: 30
+    blacklist_saturation_clear_no_path: true
+    blacklist_saturation_clear_path_safety: true
+    blacklist_saturation_cooldown_sec: 8.0
+    enable_recent_region_relaxation: false
+    recent_region_relaxation_blacklist_threshold: 40
+    recent_region_relaxation_duration_sec: 10.0
+
+    enable_anti_ping_pong: true
+    enable_hard_recent_region_filter: false
+    enable_hard_ping_pong_filter: false
+    enable_cluster_cooldown_filter: false
+    enable_soft_recent_region_penalty: true
+    recent_goal_region_radius_m: 0.35
+    recent_goal_region_duration_sec: 20.0
+    max_recent_goal_regions: 20
+    cluster_cooldown_radius_m: 0.45
+    cluster_cooldown_duration_sec: 30.0
+    ping_pong_detection_enabled: true
+    ping_pong_history_length: 6
+    ping_pong_radius_m: 0.45
+    recent_region_penalty_weight: 0.15
+    enable_cluster_stagnation_filter: false
+    cluster_stagnation_radius_m: 1.0
+    cluster_stagnation_limit: 3
+    cluster_stagnation_duration_sec: 120.0
+
+    enable_initial_scan_spin: false
+    initial_scan_spin_angular_vel: 0.35
+    initial_scan_spin_duration_sec: 18.0
+    initial_scan_min_free_cells: 50
+
+    publish_markers: true
+    max_marker_frontier_points: 800
+    marker_topic: /active_slam/frontiers
+    selected_goal_topic: /active_slam/selected_goal
+    status_topic: /active_slam/status

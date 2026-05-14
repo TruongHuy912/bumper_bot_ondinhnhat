@@ -1,0 +1,20 @@
+cat > .gitignore <<'EOF'
+# ROS2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/
+
+# Bags / database
+*.bag
+*.db3
+
+# System
+.DS_Store
+EOF
